@@ -18,6 +18,18 @@ class CustomerView {
 	/** 将CustomerService的实例对象组合进来 */
 	val customerService = new CustomerService()
 
+	private def readLineChar(): Char = {
+		StdIn.readLine().trim.headOption.getOrElse(' ')
+	}
+
+	private def readLineInt(): Int = {
+		StdIn.readLine().trim.toInt
+	}
+
+	private def readLineShort(): Short = {
+		StdIn.readLine().trim.toShort
+	}
+
 	/**
 	 * 主界面
 	 */
@@ -30,7 +42,7 @@ class CustomerView {
 			println("                 4 客 户 列 表")
 			println("                 5 退       出")
 			println("请选择(1-5)：")
-			key = StdIn.readChar()
+			key = readLineChar()
 			key match {
 				case '1' => this.add()
 				case '2' => println(" 修 改 客 户")
@@ -68,9 +80,9 @@ class CustomerView {
 		println("姓名：")
 		val name: String = StdIn.readLine()
 		println("性别：")
-		val gender: Char = StdIn.readChar()
+		val gender: Char = readLineChar()
 		println("年龄：")
-		val age: Short = StdIn.readShort()
+		val age: Short = readLineShort()
 		println("电话：")
 		val tel: String = StdIn.readLine()
 		println("邮箱：")
@@ -88,7 +100,7 @@ class CustomerView {
 	def del(): Unit = {
 		println("---------------------删除客户---------------------")
 		println("请选择待删除客户编号(-1退出)：")
-		val id: Int = StdIn.readInt()
+		val id: Int = readLineInt()
 		if (id == -1) {
 			println("---------------------删除没有完成---------------------")
 			return
@@ -99,7 +111,7 @@ class CustomerView {
 		var choice = ' '
 		breakable {
 			do {
-				choice = StdIn.readChar().toLower
+				choice = readLineChar().toLower
 				if (choice == 'y' || choice == 'n') {
 					break()
 				}

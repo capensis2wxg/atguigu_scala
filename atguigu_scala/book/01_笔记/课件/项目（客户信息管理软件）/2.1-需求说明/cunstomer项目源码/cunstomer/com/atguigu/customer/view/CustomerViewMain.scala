@@ -15,6 +15,14 @@ class CustomerView {
   var key = ' '
   var customerService = new CustomerService
 
+  private def readLineChar(): Char = {
+    StdIn.readLine().trim.headOption.getOrElse(' ')
+  }
+
+  private def readLineInt(): Int = {
+    StdIn.readLine().trim.toInt
+  }
+
 
   //显示主菜单和前面的项目一样
   //-----------------客户信息管理软件-----------------
@@ -37,7 +45,7 @@ class CustomerView {
       println("                 4 客 户 列 表")
       println("                 5 退       出")
       println("请选择(1-5):")
-      key = StdIn.readChar()
+      key = readLineChar()
 
       key match {
         case '1' => this.add
@@ -61,7 +69,7 @@ class CustomerView {
     var choice = ' '
     breakable {
       do {
-        choice = StdIn.readChar().toLower
+        choice = readLineChar().toLower
         if (choice == 'y' || choice == 'n') {
           break()
         }
@@ -106,9 +114,9 @@ class CustomerView {
     print("姓名：")
     val name = StdIn.readLine()
     print("性别：")
-    val gender = StdIn.readChar()
+    val gender = readLineChar()
     print("年龄：")
-    val age = StdIn.readInt()
+    val age = readLineInt()
     print("电话：")
     val phone = StdIn.readLine()
     print("邮箱：");
@@ -129,7 +137,7 @@ class CustomerView {
   def del(): Unit ={
     println("---------------------删除客户---------------------")
     println("请选择待删除客户编号(-1退出)：")
-    val id = StdIn.readInt()
+    val id = readLineInt()
     if (id == -1) {
       println("---------------------删除没有完成---------------------");
       return
@@ -138,7 +146,7 @@ class CustomerView {
     var choice = ' '
     breakable {
       do {
-        choice = StdIn.readChar().toLower
+        choice = readLineChar().toLower
         if (choice == 'y' || choice == 'n') {
           break()
         }
